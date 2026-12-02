@@ -10,7 +10,7 @@ const CONFIG = {
   locationDetail: "Gedung K-Link Tower, Lantai L (Lobby Utama), Jl. Jend. Gatot Subroto Kav. 59A, Kuningan Timur, Setiabudi, Jakarta Selatan 12950",
   hours: "Senin – Jumat, 08.00 – 19.00 WIB",
   hoursNote: "Sabtu, Minggu & Hari Libur Nasional Tutup",
-  whatsappNumber: "6281234567890", // Ganti dengan nomor WhatsApp aktif UMKM Pak Din
+  whatsappNumber: "6282246372148", // Nomor WhatsApp aktif UMKM Pak Din
   instagramHandle: "nasilemakpakdin",
   instagramUrl: "https://instagram.com/nasilemakpakdin",
   googleMapsUrl: "https://maps.google.com/?q=K-Link+Tower+Jakarta",

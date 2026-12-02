@@ -109,9 +109,9 @@ Seluruh data kontak, promo, harga, dan menu dipisahkan dengan rapi di dalam file
 ### 1. Mengganti Nomor WhatsApp Tujuan
 Buka file `js/data.js` dan cari baris:
 ```javascript
-whatsappNumber: "6281234567890", // Ganti dengan nomor WhatsApp UMKM Anda (gunakan awalan 62)
+whatsappNumber: "6282246372148", // Nomor WhatsApp UMKM Anda (gunakan awalan 62)
 ```
-Ganti `"6281234567890"` dengan nomor WhatsApp admin yang aktif, misalnya `"6281298765432"`.
+Ganti `"6282246372148"` dengan nomor WhatsApp admin lain jika diperlukan, misalnya `"6281298765432"`.
 
 ### 2. Mengubah / Menambah Menu & Harga
 Buka file `js/data.js` pada array `MENU_ITEMS`:
