@@ -63,10 +63,12 @@ Proyek ini dibangun tanpa framework berat (hanya HTML5 murni, CSS3, Bootstrap 5 
 PakDin Nasi Lemak/
 ├── index.html              # Halaman web utama (Single Page Application)
 ├── README.md               # Dokumentasi proyek & panduan kustomisasi
+├── supabase-schema.sql     # Skema SQL tabel menu_items & orders untuk Supabase
 ├── css/
 │   └── style.css           # Styling kustom, variabel warna & responsivitas
 ├── js/
-│   ├── data.js             # Data konfigurasi UMKM, daftar menu, harga & promo
+│   ├── data.js             # Data konfigurasi UMKM, daftar menu, harga, promo & Supabase
+│   ├── supabase.js         # Client & helper koneksi Supabase (menu & order)
 │   └── app.js              # Logika filter, pencarian, keranjang, voucher & WA generator
 └── assets/
     └── img/                # Asset gambar & logo vektor lokal
@@ -155,6 +157,12 @@ Buka file `js/data.js`:
 gofoodUrl: "https://gofood.link/u/nasilemakpakdin",
 grabfoodUrl: "https://grab.onelink.me/nasilemakpakdin",
 ```
+
+### 6. Koneksi Database Supabase
+Konfigurasi Project URL dan Publishable Key Supabase tersimpan di `js/data.js` (`CONFIG.supabase`) dan diakses melalui `js/supabase.js`.
+1. Buka **Supabase Dashboard → SQL Editor**.
+2. Jalankan isi file `supabase-schema.sql` untuk membuat tabel `menu_items`, `orders`, kebijakan RLS, dan data menu awal.
+3. Jika tabel `menu_items` belum dibuat atau offline, aplikasi otomatis menggunakan data fallback dari `js/data.js`. Saat pelanggan klik **Pesan via WhatsApp**, data pesanan otomatis dicatat ke tabel `orders`.
 
 ---
 

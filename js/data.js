@@ -16,6 +16,12 @@ const CONFIG = {
   googleMapsUrl: "https://maps.google.com/?q=K-Link+Tower+Jakarta",
   gofoodUrl: "https://gofood.link/u/nasilemakpakdin", // Ganti dengan link GoFood resmi
   grabfoodUrl: "https://grab.onelink.me/nasilemakpakdin", // Ganti dengan link GrabFood resmi
+
+  // Konfigurasi Supabase (Database & Order Tracking)
+  supabase: {
+    url: "https://jawuedaakzxaxztbyboc.supabase.co",
+    publishableKey: "sb_publishable_1WmtquvmitacYTaatT0hrA_gFk7gye3"
+  },
   
   // Promo Spesial
   promo: {

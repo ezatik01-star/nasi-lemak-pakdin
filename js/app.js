@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // STATE MANAGEMENT
   // =========================================================================
   const state = {
+    menuItems: [...MENU_ITEMS],
     cart: JSON.parse(localStorage.getItem("pakdin_cart")) || [],
     activeCategory: "all",
     searchQuery: "",
@@ -52,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderMenu() {
     if (!menuContainer) return;
 
-    const filtered = MENU_ITEMS.filter((item) => {
+    const filtered = state.menuItems.filter((item) => {
       const matchCategory =
         state.activeCategory === "all" || item.category === state.activeCategory;
       const q = state.searchQuery.toLowerCase().trim();
@@ -207,7 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function addToCart(itemId) {
-    const menuItem = MENU_ITEMS.find((m) => m.id === itemId);
+    const menuItem = state.menuItems.find((m) => m.id === itemId);
     if (!menuItem) return;
 
     const existingIndex = state.cart.findIndex((item) => item.id === itemId);
@@ -515,6 +516,29 @@ document.addEventListener("DOMContentLoaded", () => {
       const message = generateWhatsAppMessage();
       if (!message) return;
 
+      const { subtotal, discount, total } = calculateCartTotals();
+      const orderPayload = {
+        customerName: (customerNameInput ? customerNameInput.value : "").trim(),
+        customerUnit: (customerUnitInput ? customerUnitInput.value : "").trim() || "Dine-in / Ambil di Lobi",
+        notes: (orderNotesInput ? orderNotesInput.value : "").trim() || "-",
+        items: state.cart.map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          qty: item.qty,
+          subtotal: item.price * item.qty
+        })),
+        subtotal,
+        discountCode: discount > 0 && state.appliedPromo ? state.appliedPromo.code : null,
+        discountAmount: discount,
+        total
+      };
+
+      // Simpan pesanan ke Supabase di background agar tidak memblokir popup WhatsApp
+      if (typeof PakDinSupabase !== "undefined") {
+        PakDinSupabase.saveOrder(orderPayload);
+      }
+
       const encodedMessage = encodeURIComponent(message);
       const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMessage}`;
 
@@ -614,6 +638,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initial renders
   renderMenu();
   updateCartUI();
+
+  // Sinkronisasi menu dari Supabase (jika tabel menu_items sudah aktif)
+  if (typeof PakDinSupabase !== "undefined") {
+    PakDinSupabase.fetchMenuItems().then((remoteMenu) => {
+      if (remoteMenu && remoteMenu.length > 0) {
+        state.menuItems = remoteMenu;
+        renderMenu();
+      }
+    });
+  }
 
   // Check URL param for auto promo (e.g., ?promo=KLINK10)
   const urlParams = new URLSearchParams(window.location.search);
