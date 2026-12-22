@@ -1,17 +1,20 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export function getSupabaseConfig(): { url: string; publishableKey: string } {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const publishableKey =
+  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const publishableKey = (
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE ??
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  )?.trim();
 
-  if (!url || !publishableKey) {
+  if (!rawUrl || !publishableKey) {
     throw new Error(
       "Missing Supabase environment variables. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local."
     );
   }
 
+  const url = rawUrl.replace(/\/+$/, "");
   return { url, publishableKey };
 }
 

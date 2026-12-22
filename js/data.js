@@ -19,8 +19,8 @@ const CONFIG = {
 
   // Konfigurasi Supabase (Database & Order Tracking)
   supabase: {
-    url: "https://jawuedaakzxaxztbyboc.supabase.co",
-    publishableKey: "sb_publishable_1WmtquvmitacYTaatT0hrA_gFk7gye3"
+    url: "https://oydjifktbptykdxuzwha.supabase.co",
+    publishableKey: "sb_publishable_B_OVdXTQKqNmioWwiR0qUA_ca7l4m1A"
   },
   
   // Promo Spesial
