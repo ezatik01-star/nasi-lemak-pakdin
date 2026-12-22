@@ -1,18 +1,20 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-export function getSupabaseConfig(): { url: string; publishableKey: string } {
-  const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const publishableKey = (
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE ??
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  )?.trim();
+// Public Supabase client defaults (safe to expose client-side under RLS;
+// overridden automatically when NEXT_PUBLIC_SUPABASE_* env vars are set in Vercel/.env.local).
+const DEFAULT_SUPABASE_URL = "https://oydjifktbptykdxuzwha.supabase.co";
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_B_OVdXTQKqNmioWwiR0qUA_ca7l4m1A";
 
-  if (!rawUrl || !publishableKey) {
-    throw new Error(
-      "Missing Supabase environment variables. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local."
-    );
-  }
+export function getSupabaseConfig(): { url: string; publishableKey: string } {
+  const rawUrl =
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL;
+  const publishableKey =
+    (
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE ??
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    )?.trim() || DEFAULT_SUPABASE_PUBLISHABLE_KEY;
 
   const url = rawUrl.replace(/\/+$/, "");
   return { url, publishableKey };
