@@ -5,11 +5,8 @@ import {
   Calendar,
   Clock,
   Edit,
-  Share2,
-  BookOpen,
-  Check,
 } from "lucide-react";
-import { getArticleBySlug, getAllArticles } from "@/lib/db";
+import { getArticleBySlug } from "@/lib/db";
 
 interface ArticleDetailPageProps {
   params: Promise<{ slug: string }>;

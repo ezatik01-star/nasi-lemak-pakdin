@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition, useRef, useEffect } from "react";
+import { useState, useTransition, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -55,16 +55,10 @@ export default function ArticleForm({ initialData, isEdit = false }: ArticleForm
   // Form states
   const [title, setTitle] = useState(initialData?.title || "");
   const [publishedAt, setPublishedAt] = useState(
-    initialData?.published_at || ""
+    () => initialData?.published_at || new Date().toISOString().split("T")[0]
   );
   const [featuredImage, setFeaturedImage] = useState(initialData?.featured_image || "");
   const [content, setContent] = useState(initialData?.content || "");
-
-  useEffect(() => {
-    if (!initialData?.published_at && !publishedAt) {
-      setPublishedAt(new Date().toISOString().split("T")[0]);
-    }
-  }, [initialData?.published_at]);
 
   // UI tabs & feedback
   const [imageTab, setImageTab] = useState<"url" | "upload">("url");

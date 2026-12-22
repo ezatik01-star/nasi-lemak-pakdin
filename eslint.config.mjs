@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Legacy static site scripts loaded via <script> tags in index.html
+    "js/**",
   ]),
 ]);
 

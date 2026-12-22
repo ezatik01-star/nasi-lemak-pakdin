@@ -39,6 +39,7 @@ export async function POST(request: NextRequest) {
     const cleanName = file.name.replace(/[^a-zA-Z0-9.-]/g, "_");
     const uniqueFilename = `${Date.now()}-${cleanName}`;
 
+    let storageErrorMessage: string | null = null;
     try {
       const supabase = getSupabaseServerClient();
       const { error: uploadError } = await supabase.storage
@@ -60,8 +61,20 @@ export async function POST(request: NextRequest) {
           storage: "supabase",
         });
       }
-    } catch {
-      // Fall back to local disk storage below
+      storageErrorMessage = uploadError.message;
+    } catch (err) {
+      storageErrorMessage =
+        err instanceof Error ? err.message : "Supabase Storage upload failed";
+    }
+
+    // Vercel serverless filesystem is read-only; require Supabase Storage in production
+    if (process.env.VERCEL) {
+      return NextResponse.json(
+        {
+          error: `Supabase Storage upload failed (${storageErrorMessage ?? "unknown error"}). Ensure the '${STORAGE_BUCKET}' bucket exists and SUPABASE_SECRET_KEY is configured in Vercel.`,
+        },
+        { status: 500 }
+      );
     }
 
     const uploadsDir = path.join(process.cwd(), "public", "uploads");
